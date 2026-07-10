@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Build / packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Model and experiment outputs
+dapt_models/
+results/
+domain_adaptation_results*/
+dapt_comparison_results/
+
+# Common generated archives and binaries
+*.zip
+*.7z
+*.exe
+
+# Documents and spreadsheets
+*.docx
+*.xlsx
+
+# Temporary logs
+*.log
+*.tmp

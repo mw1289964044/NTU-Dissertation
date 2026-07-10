@@ -1,0 +1,11 @@
+bert-base-cased F1(mean±std): 0.7498 ± 0.0083 (95%CI [0.7404, 0.7592])
+roberta-base F1(mean±std): 0.6656 ± 0.0055 (95%CI [0.6594, 0.6718])
+distilbert-base-cased F1(mean±std): 0.7180 ± 0.0054 (95%CI [0.7119, 0.7240])
+4.迁移后模型（实验二）f1
+bert-base-cased F1(mean±std): 0.4607 ± 0.0527 (95%CI [0.4011, 0.5203])
+roberta-base F1(mean±std): 0.3904 ± 0.0157 (95%CI [0.3726, 0.4082])
+distilbert-base-cased F1(mean±std): 0.4150 ± 0.0187 (95%CI [0.3938, 0.4362])
+5.弹幕模型（实验三）f1
+bert-base-cased F1(mean±std): 0.5528 ± 0.0338 (95%CI [0.5146, 0.5911])
+roberta-base F1(mean±std): 0.3598 ± 0.0393 (95%CI [0.3154, 0.4043])
+distilbert-base-cased F1(mean±std): 0.4689 ± 0.0321 (95%CI [0.4326, 0.5052])
