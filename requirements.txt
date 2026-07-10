@@ -1,0 +1,12 @@
+torch
+transformers
+datasets
+seqeval
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+beautifulsoup4
+lxml
+requests

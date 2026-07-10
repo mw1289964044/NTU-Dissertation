@@ -35,7 +35,6 @@ The project focuses on building and evaluating NER pipelines for news, live chat
 - [split_news_dataset.py](split_news_dataset.py): split news CoNLL data into train and test sets
 - [DAPT_README.md](DAPT_README.md): detailed DAPT workflow notes
 - [DAPT_Paper_Section.md](DAPT_Paper_Section.md): draft dissertation section text
-- [appendixB.txt](appendixB.txt): appendix material
 
 ## Environment
 
@@ -62,20 +61,39 @@ Suggested packages:
 Install example:
 
 ```bash
-pip install torch transformers datasets seqeval numpy pandas scikit-learn matplotlib seaborn beautifulsoup4 lxml requests
+pip install -r requirements.txt
 ```
 
 ## Reproducing the Main Workflow
+
+### Quick local sanity check (runs with files in this repository)
+
+```bash
+python conll_statistics.py
+python analyze.py --mode train_test_oov --train_conll train.conll --test_conll test_chat.conll
+```
+
+### Full experiment prerequisites
+
+Before running the full DAPT / domain adaptation pipeline, prepare these external inputs that are not included in this repository:
+
+- Raw live-chat JSON export for filtering and DAPT pretraining
+- News HTML source files (for lexicon-based news annotation)
+- JSONL annotation export (for conversion to CoNLL)
+- Baseline pretrained model checkpoint directory
+- (Optional) DAPT model output directory from MLM pretraining
 
 ### 1. Prepare or convert data
 
 ```bash
 python scrape_lol_lexicons.py
 python filter_english_live_chat.py
-python jsonl_to_conll.py admin.jsonl test_chat.conll
+python jsonl_to_conll.py <path_to_annotations.jsonl> test_chat.conll
 python split_news_dataset.py
 python split_live_chat_dataset.py
 ```
+
+If your live-chat source filename differs from the default value in [filter_english_live_chat.py](filter_english_live_chat.py), update the input filename in that script or adapt it to use command-line arguments.
 
 ### 2. Prepare DAPT models
 
@@ -86,8 +104,10 @@ python dapt_pretraining.py --chat_file live_chat.json --models bert-base-cased,r
 ### 3. Run the baseline experiment
 
 ```bash
-python domain_adaptation_experiment.py --method baseline --pretrained_model_path results/exp_新闻+新闻
+python domain_adaptation_experiment.py --method baseline --pretrained_model_path <path_to_baseline_checkpoint>
 ```
+
+`<path_to_baseline_checkpoint>` should point to a local model directory that contains `config.json`, tokenizer files, and model weights.
 
 ### 4. Run the DAPT experiment
 
@@ -112,6 +132,17 @@ Typical source or reference files include:
 - Thesis figures, tables, and appendix drafts
 
 Typical generated outputs that should not be committed are experiment result folders, model checkpoints, archive files, and local editor settings.
+
+## Data Availability and Privacy
+
+- This repository contains processed research artifacts and small text samples for reproducibility.
+- Do not commit private account data, authentication artifacts, or platform exports that include personal identifiers.
+- If you regenerate live-chat data from external platforms, follow the platform terms and local data/privacy regulations.
+- For public releases, keep only data that is legally shareable and necessary for reproducibility.
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE).
 
 ## Notes
 
